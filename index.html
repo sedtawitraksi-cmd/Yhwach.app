@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Anime · Manga · Real — Classifier</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>🎌 Anime · Manga · Real — Classifier</h1>
+        <p>อัปโหลดภาพเพื่อวิเคราะห์ว่าเป็น <strong>Anime</strong>, <strong>Manga</strong> หรือ <strong>Real</strong></p>
+        <div class="mode">
+          <label><input type="radio" name="mode" value="clip" checked /> ใช้ CLIP (zero-shot)</label>
+          <label><input type="radio" name="mode" value="tm" /> ใช้โมเดล Teachable Machine (model.json / weights.bin)</label>
+        </div>
+      </header>
+
+      <section class="uploader" id="dropzone">
+        <input id="file-input" type="file" accept="image/*" />
+        <p>ลากรูปมาวางที่นี่ หรือ <label for="file-input" class="link">เลือกไฟล์</label></p>
+      </section>
+
+      <section class="preview">
+        <img id="preview" alt="preview" />
+      </section>
+
+      <section class="controls">
+        <button id="analyze-btn" disabled>วิเคราะห์ภาพ</button>
+        <div class="progress" id="progress" hidden>
+          <div class="bar" id="bar"></div>
+          <span id="status">กำลังโหลดโมเดล…</span>
+        </div>
+      </section>
+
+      <section class="results" id="results" hidden>
+        <h2>ผลลัพธ์</h2>
+        <div id="prediction"></div>
+        <div id="probs" class="bars"></div>
+        <div id="note" class="note"></div>
+      </section>
+
+      <footer>
+        <small>
+          Zero-shot ใช้ <code>Xenova/clip-vit-base-patch32</code> ผ่าน <code>@xenova/transformers</code> •
+          TM ใช้ไฟล์ <code>model.json</code>, <code>metadata.json</code>, <code>weights.bin</code> ในโฟลเดอร์เดียวกัน
+        </small>
+      </footer>
+    </main>
+
+    <!-- libs for both modes -->
+    <script type="module" src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.21.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.4/dist/teachablemachine-image.min.js"></script>
+  </body>
+</html>
